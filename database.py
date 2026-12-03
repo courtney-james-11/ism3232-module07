@@ -166,5 +166,44 @@ def all_suppliers(db_file):
 
 
 def all_purchase_orders(db_file):
-    """Return all purchase orders."""
-    return query_all(db_file, "SELECT * FROM purchase_orders")
+    sql = (
+        "SELECT "
+        "purchase_orders.purchase_order_id, "
+        "products.product_name, "
+        "suppliers.supplier_name, "
+        "purchase_orders.quantity, "
+        "purchase_orders.status "
+        "FROM purchase_orders "
+        "JOIN products "
+        "ON purchase_orders.product_id = products.product_id "
+        "JOIN suppliers "
+        "ON purchase_orders.supplier_id = suppliers.supplier_id "
+        "ORDER BY purchase_orders.purchase_order_id"
+    )
+    return query_all(db_file, sql)
+
+
+def status_report(db_file):
+    """Return how many purchase orders have each status."""
+    sql = (
+        "SELECT status, COUNT(*) AS orders "
+        "FROM purchase_orders "
+        "GROUP BY status "
+        "ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def inventory_analysis(db_file):
+    """Return products with reorder points and inventory status."""
+    sql = (
+        "SELECT *, "
+        "(average_daily_sales * lead_time + safety_stock) "
+        "AS reorder_point, "
+        "(current_stock - "
+        "(average_daily_sales * lead_time + safety_stock)) "
+        "AS stock_difference "
+        "FROM products "
+        "ORDER BY product_name"
+    )
+    return query_all(db_file, sql)

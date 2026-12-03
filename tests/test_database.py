@@ -108,7 +108,38 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
 
     assert len(database.all_purchase_orders(db_file)) == original_count
 
-    # A rejected request cannot be approved later.
     assert database.approve_request(db_file, request_id) is False
 
     assert len(database.all_purchase_orders(db_file)) == original_count
+
+
+def test_find_supplier_returns_correct_supplier(tmp_path):
+    db_file = make_db(tmp_path)
+
+    suppliers = database.all_suppliers(db_file)
+    supplier_id = suppliers[0]["supplier_id"]
+
+    supplier = database.find_supplier(db_file, supplier_id)
+
+    assert supplier["supplier_name"] == suppliers[0]["supplier_name"]
+    assert database.find_supplier(db_file, 999) is None
+
+
+def test_inventory_analysis_calculates_reorder_point(tmp_path):
+    db_file = make_db(tmp_path)
+
+    product = database.find_product(db_file, 1)
+    inventory = database.inventory_analysis(db_file)
+
+    analyzed_product = None
+
+    for item in inventory:
+        if item["product_id"] == 1:
+            analyzed_product = item
+
+    expected_reorder_point = (
+        product["average_daily_sales"] * product["lead_time"]
+    ) + product["safety_stock"]
+
+    assert analyzed_product is not None
+    assert abs(analyzed_product["reorder_point"] - expected_reorder_point) < 0.000001

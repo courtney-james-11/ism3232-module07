@@ -13,13 +13,27 @@ class KeywordModel:
         text = last["content"].lower()
         if "purchase request" in text or "request status" in text:
             return {"tool": "check_request", "arguments": {"number": last["content"]}}
+        if "request" in text and "purchase request" not in text:
+            return {
+                "tool": "request_purchase",
+                "arguments": {
+                    "product_id": last["content"],
+                    "quantity": last["content"],
+                },
+            }
 
         if "reorder" in text or "order" in text:
             return {
                 "tool": "check_reorder_status",
                 "arguments": {"product_id": last["content"]},
             }
-
+        if "supplier" in text or "supplies" in text:
+            words = last["content"].split()
+            product_input = words[-1].strip("?.!,#")
+            return {
+                "tool": "look_up_supplier",
+                "arguments": {"product_input": product_input},
+            }
         if "stock" in text or "look up" in text or "product" in text:
             return {
                 "tool": "look_up_product",

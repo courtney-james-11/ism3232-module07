@@ -49,8 +49,8 @@ for request in waiting_requests(DB_FILE):
 for order in all_purchase_orders(DB_FILE):
     print(
         order["purchase_order_id"],
-        order["product_id"],
-        order["supplier_id"],
+        order["product_name"],
+        order["supplier_name"],
         order["quantity"],
         order["status"],
     )

@@ -1,6 +1,7 @@
 # tools.py
 # Author: Courtney James
 
+
 import database
 
 
@@ -18,6 +19,7 @@ class ShelfSmartTools:
             self.check_reorder_status,
             self.request_purchase,
             self.check_request,
+            self.look_up_supplier,
         ]
 
     def find_product_input(self, value):
@@ -53,6 +55,27 @@ class ShelfSmartTools:
             f"Product: {product['product_name']}. "
             f"Product ID: {product['product_id']}. "
             f"Current stock: {product['current_stock']} units."
+        )
+
+    def look_up_supplier(self, product_input):
+        """Look up the supplier for a product using its ID or name."""
+
+        product = self.find_product_input(product_input)
+
+        if product is None:
+            return "No product with that ID or name was found."
+
+        supplier = database.find_supplier(self.db_file, product["supplier_id"])
+
+        if supplier is None:
+            return f"No supplier was found for {product['product_name']}."
+
+        return (
+            f"The supplier for {product['product_name']} "
+            f"(Product ID: {product['product_id']}) is "
+            f"{supplier['supplier_name']}. "
+            f"Phone: {supplier['phone']}. "
+            f"Email: {supplier['email']}."
         )
 
     def check_reorder_status(self, product_id):
@@ -162,6 +185,17 @@ class ShelfSmartTools:
                     "The customer has not given that request number. Ask them for it."
                 )
             return self.check_request(number)
+
+        if name == "look_up_supplier":
+            product_input = self.clean(arguments, "product_input")
+
+            if product_input == "":
+                return "The product ID or name is missing. Ask the customer for it."
+
+            if not self.customer_said(history, product_input):
+                return "The customer has not given that product ID or name. Ask them for it."
+
+            return self.look_up_supplier(product_input)
 
         return f"There is no tool named {name}."
 
