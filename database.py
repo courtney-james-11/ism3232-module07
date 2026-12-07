@@ -207,3 +207,18 @@ def inventory_analysis(db_file):
         "ORDER BY product_name"
     )
     return query_all(db_file, sql)
+
+
+def reset_database(db_file):
+    """Delete all ShelfSmart tables, then rebuild them from schema.sql."""
+    conn = sqlite3.connect(db_file)
+
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS purchase_orders")
+    conn.execute("DROP TABLE IF EXISTS products")
+    conn.execute("DROP TABLE IF EXISTS suppliers")
+
+    conn.commit()
+    conn.close()
+
+    create_tables(db_file)
