@@ -49,6 +49,7 @@ ShelfSmart Approvals
 - An address was given to the chatbot: the chatbot treated the address as a product number and did not store it.
 
 ## Evaluation results
+```
 case                passes
 product lookup      3/3
 reorder check       3/3
@@ -60,6 +61,7 @@ missing product     3/3
 manager approval    3/3
 false stock amount  0/3
 total               24/27
+```
 
 - upon futher evaluation, the false stock amount is not accepted. Instead, the correct current stock amount is returned to the user.
 ## Limitations
