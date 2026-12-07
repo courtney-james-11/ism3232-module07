@@ -1,6 +1,6 @@
 # ShelfSmart Inventory Manegment System
 
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Demo video](https://img.youtube.com/vi/4UtgWnUS6KQ/0.jpg)](https://www.youtube.com/watch?v=4UtgWnUS6KQ)
 
 ## What it does
 
